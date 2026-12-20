@@ -4,6 +4,7 @@ import com.greenhouse.model.GreenhouseZone;
 import com.greenhouse.model.HumidityZone;
 import com.greenhouse.model.LightSensorData;
 import com.greenhouse.model.TemperatureZone;
+import com.greenhouse.model.PlantGroup;
 import java.util.Arrays;
 import java.util.List;
 
@@ -12,12 +13,13 @@ public class GreenHouseDashboard {
     public static void main(String[] args) {
         System.out.println("Greenhouse Monitoring System");
         System.out.println();
-
         checkTemperatures();
         System.out.println();
         checkLight();
         System.out.println();
         checkHumidity();
+        System.out.println();
+        checkWaterLevels();
     }
 
     private static void checkTemperatures() {
@@ -57,5 +59,20 @@ public class GreenHouseDashboard {
         System.out.println("Readings saved: " + tomatoZone.getLightHistory().size());
     }
     
+    private static void checkWaterLevels() {
+        TemperatureZone zone = new TemperatureZone("Propagation Zone", 15.0, 30.0);
+        double currentTemp = 24.0;
+        List<PlantGroup> plants = Arrays.asList(
+                new PlantGroup("Tomatoes", 72.0, 30.0),
+                new PlantGroup("Peppers", 20.0, 30.0)
+        );
+
+        System.out.println("Water levels (temperature " + currentTemp + "C: "
+                + zone.evaluateTemperature(currentTemp) + ")");
+        for (PlantGroup p : plants) {
+            String flag = p.needsAttention() ? "  <-- NEEDS WATER" : "";
+            System.out.println(p.getName() + ": " + p.getWaterLevel() + "% " + p.getWaterStatus() + flag);
+        }
+    }
     
 }

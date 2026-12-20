@@ -20,4 +20,11 @@ class PlantGroupTest {
 
         assertEquals("LOW", peppers.getWaterStatus());
     }
+    
+    @Test
+    void waterExactlyAtThresholdIsLow() {
+        PlantGroup herbs = new PlantGroup("Herbs", 30.0, 30.0);
+        assertEquals("LOW", herbs.getWaterStatus());
+}
+    
 }
