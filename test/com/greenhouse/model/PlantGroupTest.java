@@ -20,3 +20,4 @@ class PlantGroupTest {
 
         assertEquals("LOW", peppers.getWaterStatus());
     }
+}
