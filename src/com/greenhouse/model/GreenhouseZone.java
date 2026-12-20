@@ -17,4 +17,6 @@ public class GreenhouseZone {
     public void addReading(double lux) { lightHistory.add(lux); }
     public String getAreaName() { return areaName; }
     public double getMinimumLightThreshold() { return minimumLightThreshold; }
+    public String evaluateLight(LightSensorData reading) { return null; }
+    public List<Double> getLightHistory() { return new ArrayList<>(); }
 }
