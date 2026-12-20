@@ -19,6 +19,7 @@ public class HumidityZone {
     public void recordReading(double humidity) { humidityHistory.add(humidity); }
     
     public String evaluateHumidity(double currentHumidity) {
+        if (currentHumidity < 0 || currentHumidity > 100) return "SENSOR FAULT";
         if (currentHumidity > maxThreshold) return "TOO HUMID";
         if (currentHumidity < minThreshold) return "TOO DRY";
         return "OPTIMAL";
