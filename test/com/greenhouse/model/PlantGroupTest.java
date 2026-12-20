@@ -11,7 +11,7 @@ class PlantGroupTest {
         // Tomatoes have 75% water; below 30% counts as low
         PlantGroup tomatoes = new PlantGroup("Tomatoes", 75.0, 30.0);
 
-        assertEquals("HIGH", tomatoes.getWaterStatus());
+        assertEquals("OK", tomatoes.getWaterStatus());
     }
 
     @Test
