@@ -51,17 +51,10 @@ public class GreenHouseDashboard {
 
         System.out.println("Light levels");
         for (LightSensorData r : readings) {
-            System.out.println(r.getSensorId() + " (" + r.getAreaName() + ")");
-
-            if (!r.isAvailable()) {
-                System.out.println("  warning: no data from sensor");
-                continue;
-            }
-
-            if (r.getLightLevelLux() < tomatoZone.getMinimumLightThreshold()) {
-                System.out.println("  low light: " + r.getLightLevelLux() + " lux, possible shading");
-            }
+            String status = tomatoZone.evaluateLight(r);
+            System.out.println(r.getSensorId() + " (" + r.getAreaName() + "): " + status);
         }
+        System.out.println("Readings saved: " + tomatoZone.getLightHistory().size());
     }
     
     
