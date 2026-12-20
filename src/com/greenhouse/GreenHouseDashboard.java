@@ -1,6 +1,7 @@
 package com.greenhouse;
 
 import com.greenhouse.model.GreenhouseZone;
+import com.greenhouse.model.HumidityZone;
 import com.greenhouse.model.LightSensorData;
 import com.greenhouse.model.TemperatureZone;
 import java.util.Arrays;
@@ -15,6 +16,8 @@ public class GreenHouseDashboard {
         checkTemperatures();
         System.out.println();
         checkLight();
+        System.out.println();
+        checkHumidity();
     }
 
     private static void checkTemperatures() {
@@ -25,6 +28,17 @@ public class GreenHouseDashboard {
         for (double t : readings) {
             zone.recordReading(t);
             System.out.println(t + "°C: " + zone.evaluateTemperature(t));
+        }
+    }
+    
+    private static void checkHumidity() {
+        HumidityZone zone = new HumidityZone("Tomato Zone", 60.0, 80.0);
+        List<Double> readings = Arrays.asList(68.0, 85.0, 55.0, 120.0);
+
+        System.out.println("Humidity (" + zone.getZoneName() + ")");
+        for (double h : readings) {
+            zone.recordReading(h);
+            System.out.println(h + "%: " + zone.evaluateHumidity(h));
         }
     }
 
@@ -49,4 +63,6 @@ public class GreenHouseDashboard {
             }
         }
     }
+    
+    
 }
